@@ -1,0 +1,24 @@
+/* Categories section: centered horizontally, top padding */
+.categories-wrapper {
+  width: 100%;             /* full width */
+  display: flex;
+  justify-content: center; /* center horizontally */
+  padding-top: 1rem;       /* spacing from top */
+  padding-bottom: 1rem;
+}
+
+/* Products section: full width and wrapping cards */
+.products-wrapper {
+  width: 100%;             /* full width */
+  display: flex;
+  flex-wrap: wrap;         /* wrap cards to next line */
+  justify-content: center; /* center cards horizontally */
+  gap: 1rem;               /* spacing between cards */
+  padding: 1rem;
+}
+
+/* Cards inside products-wrapper */
+.products-wrapper app-products .card {
+  flex: 1 1 18rem;         /* flexible card width */
+  max-width: 18rem;        /* prevent too wide */
+}

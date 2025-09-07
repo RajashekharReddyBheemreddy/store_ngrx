@@ -1,0 +1,33 @@
+<div class="offcanvas offcanvas-end" tabindex="-1" id="rightOffcanvas" aria-labelledby="rightOffcanvasLabel">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="rightOffcanvasLabel">Shopping cart</h5>
+        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+        <ng-container *ngIf="getAllItems$ | async as items">
+            <ng-container *ngFor="let item of items">
+                <h5>{{item.category['name']}}</h5>
+                <div class="d-flex align-items-center justify-content-between mb-1">
+                    <p class="mb-0">
+                        {{item.title | slice:0:20}} - {{item.price}}
+                    </p>
+                    <div class="d-flex align-items-center">
+                        <button class="btn btn-success me-2" (click)="addMore(item)">+</button>
+                        <span class="mx-2">{{item.quantity}}</span>
+                        <button class="btn btn-danger ms-2" (click)="removeMore(item)">-</button>
+                    </div>
+                </div>
+            </ng-container>
+        </ng-container>
+    </div>
+    <div class="offcanvas-footer d-flex flex-column justify-content-center align-items-center m-5 text-center">
+        <ng-container *ngIf="getTotal$ | async as total; else emptyCart">
+            <h4>Total price: <strong>{{total | currency:'USD':'symbol'}}</strong></h4>
+            <button class="btn btn-danger my-2" type="button" (click)="clearCart()">Clear Cart</button>
+        </ng-container>
+        <ng-template #emptyCart>
+            <h1>Cart is Empty</h1>
+        </ng-template>
+        <button class="btn btn-secondary mt-2" type="button" data-bs-dismiss="offcanvas">Close</button>
+    </div>
+</div>

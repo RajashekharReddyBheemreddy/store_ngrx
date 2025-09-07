@@ -1,0 +1,44 @@
+<!-- displaying products on page -->
+@if((isLoading$ | async)){
+<div class="d-flex justify-content-center">
+    <div class="spinner-border" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+</div>
+}
+
+
+@if(!(isLoading$ | async)){
+
+
+<div class="container">
+    <div class="row justify-content-center">
+        <ng-container *ngFor="let product of allProducts$ | async">
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-3">
+                <div class="card h-100">
+                    <div class="position-relative">
+                        <img [src]="product.images" class="card-img-top" alt="Product image">
+
+                        <ng-container *ngIf="isInvalid(product)">
+                            <i class="bi bi-heart-fill text-danger position-absolute top-0 end-0 m-2 fs-4"
+                                style="cursor: pointer;" (click)="whilistClicked(product)"></i>
+
+                        </ng-container>
+                        <ng-container *ngIf="!isInvalid(product)">
+                            <i class="bi bi-heart position-absolute top-0 end-0 m-2 fs-4" style="cursor: pointer;"
+                                (click)="whilistClicked(product)"></i>
+                        </ng-container>
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title">{{ product.title | slice:0:10}}</h5>
+                        <p class="card-text">${{ product.price }}</p>
+                        <button class="btn btn-primary" (click)="openProductModal(product)">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+    </div>
+</div>
+
+<app-modal #modal [product]="selectedProduct" (modalClosed)="selectedProduct.id = null"></app-modal>
+}

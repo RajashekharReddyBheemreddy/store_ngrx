@@ -1,0 +1,6 @@
+<button (click)="getAllData()" type="button" [ngClass]="{'active-btn': activeId === null}"
+    class="btn btn-outline-primary m-2">All</button>
+<ng-container *ngFor="let c of categories$ | async">
+    <button type="button" (click)="onClickGetId(c)" [ngClass]="{'active-btn': activeId === c.id}"
+        class="btn btn-outline-primary m-2">{{c.name}}</button>
+</ng-container>

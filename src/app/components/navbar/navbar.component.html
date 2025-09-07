@@ -1,0 +1,52 @@
+<!-- navbar component -->
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Navbar</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <ng-container *ngIf="!(getUserId$ | async)">
+          <li class="nav-item">
+            <a class="nav-link active" routerLink="/">Home</a>
+          </li>
+
+        </ng-container>
+        <ng-container *ngIf="getUserId$ | async">
+          <li class="nav-item">
+            <a class="nav-link active" routerLink="/dashboard">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" routerLink="/products">Products</a>
+          </li>
+          <li class="nav-item mt-2 mx-4">
+            <ng-container *ngIf="getUser$ | async as user">
+              Welcome - {{user.name ?? user.email}}
+            </ng-container>
+          </li>
+          <li>
+            <button (click)="logoutClick()" class="btn btn-primary position-absolute top-0 end-0 mt-3"
+              style="margin-right: 90px;" type="button">
+              Logout
+            </button>
+          </li>
+          <li>
+            <button class="btn btn-primary position-absolute top-0 end-0 me-3 mt-3 p-0"
+              style="background: transparent; border: none;" type="button" data-bs-toggle="offcanvas"
+              data-bs-target="#rightOffcanvas" aria-controls="rightOffcanvas">
+              <i class="bi bi-cart" style="font-size: 1.5rem; color: black"></i>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                {{getQuant$ | async}}
+              </span>
+            </button>
+          </li>
+        </ng-container>
+      </ul>
+    </div>
+
+  </div>
+</nav>
+<!-- shopping cart -->
+<app-shoppingcart></app-shoppingcart>

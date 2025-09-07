@@ -1,0 +1,35 @@
+<div #exampleModal class="modal fade" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Product Details</h1>
+                <button type="button" class="btn-close" (click)="closeModal()" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>product ID: {{ product?.id }}</p>
+                <p>Title: {{product?.title}}</p>
+                <p>Price: {{product?.price}}</p>
+                <p>Description: {{product?.description}}</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" (click)="closeModal()">Close</button>
+                @if(product){
+                <ng-container *ngFor="let i of getData">
+                    <ng-container *ngIf="i.id === product.id && i.quantity > 0">
+                        <p class="border">
+                            <button class="btn btn-success" (click)="addtocart(product)">+</button>
+                            <span class="mx-3">{{ i.quantity }}</span>
+                            <button class="btn btn-danger" (click)="removeFromCart(product)">-</button>
+                        </p>
+                    </ng-container>
+                </ng-container>
+                <ng-container *ngIf="!isInCart(product)">
+                    <button type="button" (click)="addtocart(product)" class="btn btn-primary">Add to
+                        Cart</button>
+                </ng-container>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>
